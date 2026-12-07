@@ -6,9 +6,8 @@ import org.gtreimagined.tesseract.graph.standard.StandardRouteTracker;
 public class EURouteTracker extends StandardRouteTracker<EURoutingInfo, IEUNode, IEUCable, EUNetwork, EUGrid> {
     @Override
     public int sort(RoutedNode<IEUNode, EURoutingInfo> a, RoutedNode<IEUNode, EURoutingInfo> b) {
-        if (a.routeInfo().actualLoss() > b.routeInfo().actualLoss()) return 1;
-        else if (a.routeInfo().actualLoss() < b.routeInfo().actualLoss()) return -1;
-        return a.routeInfo().path().size() > b.routeInfo().path().size() ? 1 : -1;
+        int result = Double.compare(a.routeInfo().actualLoss(), b.routeInfo().actualLoss());
+        return result == 0 ? Integer.compare(a.routeInfo().path().size(), b.routeInfo().path().size()): result;
     }
 
     @Override
